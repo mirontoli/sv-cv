@@ -16,7 +16,13 @@ To contribute, append one object per line to the appropriate file. Include both 
 
 ## Development and hosting
 
-Run `python3 -m http.server 8000 --directory docs --bind 127.0.0.1` from the repository root and request /data/words.jsonl or /data/sentences.jsonl. No build is required.
+Run `python3 -m http.server 3000 --directory docs --bind 127.0.0.1` from the repository root and visit http://127.0.0.1:3000/. No build or package installation is required.
+
+The browser loads both JSONL files once and searches locally. Press / to focus search. Try Swedish and Chuvash words, punctuation, and the Meningar view. Expand rows to read notes. Use Ladda ner to download either dataset.
+
+Open `/?kiosk=true&interval=600` for random words. The interval is in seconds. Use Pausa to pause and Nästa ord to advance.
+
+When changing dictionary data, update the time element in docs/index.html to the latest content change date. The migration uses the latest source modification date.
 
 The [live dictionary](https://sv.chuvash.eu/) remains on gh-pages during migration. After testing the replacement site, configure GitHub Pages to deploy from main, folder /docs. Verify the custom domain, HTTPS and dictionary search before retiring legacy hosting.
 

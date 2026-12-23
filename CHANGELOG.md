@@ -3,6 +3,7 @@
 ## 4.0 — Unreleased
 
 - Migrated 1,491 words and 345 sentences to UTF-8 JSONL. Preserved source titles on 46 sentences.
+- Added bilingual search, expandable notes, sentence browsing, JSONL downloads and kiosk mode in plain HTML, CSS and JavaScript.
 - Prepared docs for GitHub Pages and retained the custom domain.
 - Removed Azure integration definitions and legacy diagrams from the active tree. No hosted services were changed.
 
