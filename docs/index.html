@@ -11,20 +11,13 @@
   <button data-open="about">Om ordboken</button>
   <button data-open="download"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Ladda ner</button>
   <a class="screen" href="?kiosk=true&amp;interval=600"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg>Kioskläge</a>
+  <button id="theme" aria-label="Ljust läge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
 </nav></header>
 <main>
 <section id="dictionary">
   <div class="intro">
     <h1 lang="cv">Шӗветле-чӑвашла сӑмахсарӑм</h1>
     <p>Svensk-tjuvasjisk ordbok</p>
-    <svg class="tree" viewBox="0 0 160 116" aria-hidden="true">
-      <defs>
-        <path id="star" d="M-5-12h10v7h7V5H5v7H-5V5h-7V-5h7Z M0-6 6 0 0 6-6 0Z" fill-rule="evenodd"/>
-        <path id="branch" d="M80 109 40 69V50L22 32M40 69 14 43M80 85 60 65V47L80 27M80 65 70 55"/>
-      </defs>
-      <g fill="#eaa71b"><use href="#star" transform="translate(80 13) rotate(45)"/><use href="#star" transform="translate(19 17) rotate(45)"/><use href="#star" transform="translate(141 17) rotate(45)"/></g>
-      <g fill="none" stroke="#951e36" stroke-width="7"><use href="#branch"/><use href="#branch" transform="translate(160) scale(-1 1)"/><path d="M80 25V112M21 112H139"/></g>
-    </svg>
   </div>
   <search>
     <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
@@ -50,14 +43,14 @@
 </section>
 </main>
 <dialog id="download" aria-labelledby="dl">
-  <form method="dialog"><button aria-label="Stäng">×</button></form>
+  <button class="close" type="button">Stäng <span aria-hidden="true">×</span></button>
   <h2 id="dl">Ladda ner</h2>
   <p>En rad per uppslag i UTF-8.</p>
   <a class="action" href="data/words.jsonl" download>Ord · JSONL</a>
   <a class="action" href="data/sentences.jsonl" download>Meningar · JSONL</a>
 </dialog>
 <dialog id="about" aria-labelledby="info">
-  <form method="dialog"><button aria-label="Stäng">×</button></form>
+  <button class="close" type="button">Stäng <span aria-hidden="true">×</span></button>
   <h2 id="info">Om ordboken</h2>
   <p>Miron Toli började samla vardagsord i Sverige för att kunna prata tjuvasjiska med sina barn.</p>
   <blockquote lang="cv">

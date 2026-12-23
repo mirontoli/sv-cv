@@ -12,6 +12,31 @@ let term = '';
 let matches = [];
 let shown = 0;
 
+const theme = byId('theme');
+function setLight(light) {
+  document.documentElement.classList.toggle('light', light);
+  theme.title = light ? 'Mörkt läge' : 'Ljust läge';
+  theme.setAttribute('aria-label', theme.title);
+}
+let lightMode = false;
+try { lightMode = localStorage.getItem('sv-cv-theme') === 'light'; } catch {}
+setLight(lightMode);
+theme.onclick = () => {
+  lightMode = !lightMode;
+  setLight(lightMode);
+  try { localStorage.setItem('sv-cv-theme', lightMode ? 'light' : 'dark'); } catch {}
+};
+
+for (const dialog of document.querySelectorAll('dialog')) {
+  dialog.querySelector('.close').onclick = () => dialog.close();
+  dialog.onclick = event => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+  };
+}
+
 for (const button of document.querySelectorAll('[data-open]')) {
   button.onclick = () => byId(button.dataset.open).showModal();
 }
@@ -22,14 +47,21 @@ function element(tag, text = '') {
   return node;
 }
 
+// Legacy notes contain Latin lookalikes inside Cyrillic words.
+const cyrillic = {ă:'ӑ', ĕ:'ӗ', ç:'ҫ', Ă:'Ӑ', Ĕ:'Ӗ', Ç:'Ҫ'};
+function displayText(value) {
+  return value.normalize('NFC').replace(/[а-яёӑӗҫӳăĕç]+/giu, word =>
+    /[а-яёӑӗҫӳ]/iu.test(word) ? word.replace(/[ăĕç]/giu, c => cyrillic[c]) : word);
+}
+
 function fold(value) {
-  return value.normalize('NFC').toLowerCase();
+  return displayText(value).toLowerCase();
 }
 
 function marked(value, lang) {
   const node = element('span');
   if (lang) node.lang = lang;
-  const text = value.normalize('NFC');
+  const text = displayText(value);
   const lower = fold(text);
   let start = 0;
   while (term) {
@@ -102,6 +134,7 @@ function refresh() {
 function setupSearch() {
   for (const letter of 'ӑӗҫӳåäö') {
     const button = element('button', letter);
+    button.lang = 'ӑӗҫӳ'.includes(letter) ? 'cv' : 'sv';
     button.onclick = () => {
       query.setRangeText(letter, query.selectionStart, query.selectionEnd, 'end');
       query.focus();
