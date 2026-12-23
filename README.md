@@ -24,7 +24,37 @@ Open `/?kiosk=true&interval=600` for random words. The interval is in seconds. U
 
 When changing dictionary data, update the time element in docs/index.html to the latest content change date. The migration uses the latest source modification date.
 
-The [live dictionary](https://sv.chuvash.eu/) remains on gh-pages during migration. After testing the replacement site, configure GitHub Pages to deploy from main, folder /docs. Verify the custom domain, HTTPS and dictionary search before retiring legacy hosting.
+## Deployment and history
+
+Version 4.0 is live at [sv.chuvash.eu](https://sv.chuvash.eu/). GitHub Pages deploys directly from `/docs` on `main`, the only branch and the default. Keep `docs/CNAME`, HTTPS enforcement and `docs/.nojekyll` in place. The static site uses only the HTML, CSS, JavaScript and JSONL in that directory. The old branch tips survive as annotated tags `archive/master` and `archive/gh-pages`.
+
+## Repeat the 4.0 migration
+
+Use Python 3.10+ from the repository root. The scripts use the standard library. Normal dictionary edits go directly into `docs/data`. Replaying an older snapshot can omit later contributions, so compare the staged files before merging changes.
+
+### Verify and convert offline
+
+Use a private directory outside the checkout. The commands below assume an existing snapshot under `$HOME/sv-cv-private/raw` with SHA256SUMS and the three list directories. If using the original archive, verify its checksum first and extract it there. No credentials are needed.
+
+```sh
+private="$HOME/sv-cv-private"
+python3 scripts/snapshot.py "$private/raw" --output "$private/review"
+git diff --no-index docs/data "$private/review"
+```
+
+Omit `--output` to verify only. Verification checks raw JSON hashes, pagination, IDs, text encoding, attachment flags and source references. Compare the printed counts with the inventory for that snapshot. The 4.0 totals were 1,491 words, 345 sentences and one source. The converter copies source titles into sentences and sets author to `mirontoli`. Review notes, attribution, privacy and rights before publishing. Only the two reviewed JSONL files belong in `docs/data`.
+
+### Optional fresh export
+
+While the legacy site is accessible, supply a short-lived read-only Microsoft Graph bearer token as the secret `GRAPH_TOKEN` without the Bearer prefix. Restrict its destination to `graph.microsoft.com`. Set `GRAPH_SITE` locally to the Graph site ID or `hostname:/sites/path`. Use a new output directory for each run.
+
+```sh
+private="$HOME/sv-cv-private"
+mkdir -p -m 700 "$private"
+python3 -B scripts/export-sharepoint.py "$GRAPH_SITE" "$private/raw"
+```
+
+The exporter uses GET requests to inventory Swedish, Sentences and Sentence Sources, saves unmodified Graph response bodies and compares IDs, versions and fields with a second read. It exports current items only. It stops verification if attachments need separate preservation. Keep partial runs private and use only successful exports. Store a separate secure copy of the snapshot and checksums. Remove the temporary secret after use.
 
 ## License
 
